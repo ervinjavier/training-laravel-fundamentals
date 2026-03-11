@@ -2,18 +2,30 @@
     <x-slot:title>
         New Game
     </x-slot:title>
-    <h1>New Game</h1>
-    <form method="post" action="{{ route('games.store') }}">
-        @csrf
+    <div class="w-full flex justify-between pb-8">
         <div>
-            <label for="name">Name:</label>
-            <input id="name" name="name" type="name" value="{{ old('name') }}" required >
-            @error('name')
-                <div>{{ $message }}</div>
-            @enderror
+            <p class="text-2xl font-bold">New Game</p>
         </div>
+    </div>
+    <form class="w-full " method="post" action="{{ route('games.store') }}">
+        @csrf
+
         <div>
-            <button type="submit">Create</button>
+            <div class="card bg-base-100 w-full shrink-0 shadow-xl">
+                <div class="card-body">
+                    <fieldset class="fieldset">
+                        <label class="text-xl font-bold" for="name">Name</label>
+                        <input id="name" name="name" type="name" type="text" placeholder="Name here"
+                            class="input w-full" value="{{ old('name') }}" required />
+                        @error('name')
+                            <div>{{ $message }}</div>
+                        @enderror
+                        <button type="submit" class="btn btn-success text-white">
+                            Create New Game
+                        </button>
+                    </fieldset>
+                </div>
+            </div>
         </div>
     </form>
 </x-app>
